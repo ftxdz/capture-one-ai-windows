@@ -21,7 +21,7 @@
       "capture_one_version": "16.9.2.3976",
       "runtime_major": 10,
       "profile": "config/native-profile-16.9.2.3976.json",
-      "qualification": "experimental_read_only"
+      "qualification": "bounded_live_verified"
     }
   ]
 }

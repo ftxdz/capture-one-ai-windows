@@ -214,10 +214,6 @@ class WindowsBackend:
         return observation
 
     def _model_call(self, request, observation=None):
-        if self.config.get('read_only_adapter') and request['command'] not in ('session', 'context', 'read', 'inspect', 'viewer'):
-            error = NativeError('READ_ONLY_ADAPTER', 'This Capture One adapter is limited to read-only validation')
-            error.dispatched = False
-            raise error
         from .internal_transport import call
         from .client import RequestUncertain
         from .owner import PipeError
@@ -283,7 +279,7 @@ class WindowsBackend:
         candidate=records.get(obs['target']['variant']['id'],{})
         registered=(candidate.get('document')==obs['target']['document'] and candidate.get('image')==obs['target']['image'])
         if candidate.get('edit_mode') == 'original':
-            registered = registered and bool(candidate.get('session_uuid')) and candidate['session_uuid']==obs.get('session_binding',{}).get('uuid')
+            registered = not self.config.get('candidate_edits_only') and registered and bool(candidate.get('session_uuid')) and candidate['session_uuid']==obs.get('session_binding',{}).get('uuid')
         qualified=qualified and registered
         def declared(name):
             value=self.config.get(name,[])
@@ -308,7 +304,7 @@ class WindowsBackend:
                     'backend':routes[m], 'availability_requires_fresh_observation':True,
                     'qualification':'live_verified_bounded_scope' if m in enabled else 'experimental_pending_live' if m in experimental_modules else 'implemented_not_enabled'} for m in module_names},
                  'images':{'source':'c1_internal_model','collection_inventory':True,'uuid_selection':True,
-                           'offscreen_selection':True,'pagination':True,'edit_modes':['copy','original']},
+                           'offscreen_selection':True,'pagination':True,'edit_modes':['copy'] if self.config.get('candidate_edits_only') else ['copy','original']},
                  'preview':{'default':'native','native':{'source':'capture_one_native_render',
                      'export_required':False,'render_verified':True,'coordinate_mapping':True},
                      'mask':{'source':'capture_one_native_mask','render_verified':True},
@@ -377,7 +373,7 @@ class WindowsBackend:
             if after['target']!=observation['target'] or after.get('session_binding')!=observation.get('session_binding'):
                 error=NativeError('TARGET_CHANGED','Original edit target changed before authorization');error.dispatched=False;raise error
             session_uuid=after.get('session_binding',{}).get('uuid')
-            if (self.config.get('read_only_adapter') or not session_uuid
+            if (self.config.get('candidate_edits_only') or not session_uuid
                     or self.config.get('qualified_version') != after['target']['instance']['version']):
                 error=NativeError('ORIGINAL_EDIT_UNQUALIFIED','A qualified native version and bound Session UUID are required');error.dispatched=False;raise error
             def register():

@@ -1,11 +1,11 @@
 {
   "qualified_version": "16.9.2.3976",
-  "read_only_adapter": true,
-  "native_qualified_fields": [],
+  "candidate_edits_only": true,
+  "native_qualified_fields": ["exposure"],
   "qualified_modules": [],
   "experimental_fields": [],
   "experimental_modules": [],
   "qualification_evidence": {
-    "scope": "Experimental Windows x64 adapter. Startup and native handshake only."
+    "scope": "Windows x64 16.9.2.3976: Session and RAW parameter read, native sRGB preview, and candidate exposure write/readback/restore verified locally."
   }
 }
