@@ -1,0 +1,11 @@
+{
+  "qualified_version": "16.9.2.3976",
+  "read_only_adapter": true,
+  "native_qualified_fields": [],
+  "qualified_modules": [],
+  "experimental_fields": [],
+  "experimental_modules": [],
+  "qualification_evidence": {
+    "scope": "Experimental Windows x64 adapter. Startup and native handshake only."
+  }
+}
