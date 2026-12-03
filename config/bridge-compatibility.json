@@ -22,6 +22,15 @@
       "runtime_major": 10,
       "profile": "config/native-profile-16.9.2.3976.json",
       "qualification": "bounded_live_verified"
+    },
+    {
+      "id": "windows-16.9.1.3943-srgb1",
+      "platform": "windows",
+      "architecture": "x64",
+      "capture_one_version": "16.9.1.3943",
+      "runtime_major": 10,
+      "profile": "config/native-profile-16.9.1.3943.json",
+      "qualification": "bounded_live_verified"
     }
   ]
 }

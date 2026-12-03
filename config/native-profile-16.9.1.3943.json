@@ -1,0 +1,11 @@
+{
+  "qualified_version": "16.9.1.3943",
+  "candidate_edits_only": true,
+  "native_qualified_fields": ["exposure"],
+  "qualified_modules": [],
+  "experimental_fields": [],
+  "experimental_modules": [],
+  "qualification_evidence": {
+    "scope": "Windows x64 16.9.1.3943: Session and RAW parameter read, native sRGB preview, and candidate exposure write/readback/restore verified locally."
+  }
+}

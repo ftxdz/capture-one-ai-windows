@@ -12,6 +12,7 @@ PUBLIC_FILES = [
     '.gitignore', '.gitattributes', 'README.md', 'AGENTS.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
     'third_party/openrv-web-MIT.txt', 'docs/SCOPES_REUSE.md',
     'pyproject.toml', 'requirements-runtime.txt', 'Install.ps1', 'Start-CaptureOne.ps1', 'Run.ps1',
+    'config/native-profile-16.9.1.3943.json',
     'config/native-profile-16.9.2.3976.json',
     'config/native-profile.json', 'config/mcp-server.example.json', 'config/bridge-compatibility.json',
     'MCP.ps1', 'internal/resolve.ps1', 'internal/project.ps1',
